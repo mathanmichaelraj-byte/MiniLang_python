@@ -58,11 +58,13 @@ Lines starting with `#` are ignored.
 python_interpretor/
 ├── runtime/
 │   ├── subprocesses/
-│   │   ├── evaluate.py     # tokenizes, resolves vars, evaluates via RPN
-│   │   └── tokenizer.py    # splits expression strings into tokens
+│   │   ├── tokenizer.py    # splits expression strings into tokens
+│   │   └── evaluate.py     # (legacy) tokenizes, resolves vars, evaluates via RPN
+│   ├── ast_nodes.py        # AST node definitions (Program, Set, Print, For, BinOp, etc.)
+│   ├── parser.py           # recursive-descent parser → AST
+│   ├── tree_walker.py      # evaluates the AST directly
 │   ├── interpreter.py      # reads .mc file and drives execution
-│   ├── executor.py         # dispatches each line to the right handler
-│   ├── parser.py           # (in progress)
+│   ├── executor.py         # (legacy) line-based dispatcher
 │   └── environment.py      # (in progress)
 ├── std/
 │   └── builtins.py         # (in progress)

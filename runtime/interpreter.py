@@ -1,13 +1,14 @@
-# Interpreter: coordinates parsing and execution
-from runtime.executor import execute_line
+from runtime.parser import parse
+from runtime.tree_walker import execute
 
-variables = {}
 
 def run_file(path):
-    with open(path, "r") as f:
+
+    variables = {}
+
+    with open(path) as f:
         lines = f.readlines()
 
-    i = 0
-    while i < len(lines):
-        i = execute_line(lines, i, variables)
-        i += 1
+    program = parse(lines)
+
+    execute(program, variables)
